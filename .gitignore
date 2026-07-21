@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Arquivos temporários de save atômico de editor (ex.: .Foo.tsx.AbC123)
+.*.tsx.*
+.*.ts.*
