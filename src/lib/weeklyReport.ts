@@ -3,6 +3,18 @@ import { ptBR } from 'date-fns/locale';
 import type { DailyEntry } from './types';
 
 /**
+ * Escapa texto para interpolação segura em HTML (notas vêm do localStorage).
+ */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
  * Retorna os top 3 padrões identificados para a semana
  */
 export function getWeeklyPatterns(entries: DailyEntry[]): string[] {
@@ -110,7 +122,7 @@ export function getWeeklyReportPrintContent(
     : '';
 
   const notesHtml = notes.length > 0
-    ? `<section><h3>Suas notas da semana</h3><ul>${notes.map(n => `<li><em>${format(parse(n.date, 'yyyy-MM-dd', new Date()), "d/M")}</em>: ${n.note}</li>`).join('')}</ul></section>`
+    ? `<section><h3>Suas notas da semana</h3><ul>${notes.map(n => `<li><em>${format(parse(n.date, 'yyyy-MM-dd', new Date()), "d/M")}</em>: ${escapeHtml(n.note)}</li>`).join('')}</ul></section>`
     : '';
 
   return `
@@ -132,7 +144,7 @@ export function getWeeklyReportPrintContent(
 </head>
 <body>
   <h1>Clareza Diária – Relatório Semanal</h1>
-  <p class="meta">${dateRange}</p>
+  <p class="meta">${escapeHtml(dateRange)}</p>
   <section>
     <h3>Resumo</h3>
     <p>${numericSummary}</p>
